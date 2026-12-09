@@ -2,7 +2,9 @@ import axios from 'axios';
 import { handleLocalRequest } from './localStore';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
-const USE_LOCAL_STORAGE = import.meta.env.VITE_USE_BACKEND !== 'true';
+const USE_LOCAL_STORAGE =
+  import.meta.env.VITE_USE_BACKEND === 'false' ||
+  (!import.meta.env.VITE_API_URL && import.meta.env.VITE_USE_BACKEND !== 'true');
 
 const api = axios.create({
   baseURL: API_BASE_URL,

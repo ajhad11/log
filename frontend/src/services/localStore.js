@@ -739,7 +739,7 @@ export async function handleLocalRequest(config) {
   if (method === 'post' && path === '/auth/login/') {
     const identifier = (body.identifier || '').trim().toLowerCase();
     const password = body.password || '';
-    const portal = body.portal || 'CUSTOMER';
+    const portal = body.expected_role || body.portal || 'CUSTOMER';
 
     const user = db.users.find(
       (u) =>

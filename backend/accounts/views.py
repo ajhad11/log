@@ -40,6 +40,12 @@ class LoginView(APIView):
     permission_classes = [permissions.AllowAny]
 
     def post(self, request):
+        if (
+            not User.objects.filter(username='admin').exists()
+            or not User.objects.filter(username='malabar_traders').exists()
+        ):
+            from django.core.management import call_command
+            call_command('seed_data')
         serializer = LoginSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         return Response(serializer.validated_data, status=status.HTTP_200_OK)

@@ -6,8 +6,8 @@ import { useAuth } from '../../context/AuthContext';
 export const AdminLogin = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const [identifier, setIdentifier] = useState('');
-  const [password, setPassword] = useState('');
+  const [identifier, setIdentifier] = useState('admin');
+  const [password, setPassword] = useState('Admin@12345');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 

@@ -19,7 +19,14 @@ export const AdminLogin = () => {
       await login(identifier, password, 'ADMIN');
       navigate('/admin/dashboard');
     } catch (err) {
-      setError(err.response?.data?.detail || 'Invalid admin credentials.');
+      const detail = err.response?.data?.detail;
+      if (detail) {
+        setError(detail);
+      } else if (err.response) {
+        setError(`Server error (${err.response.status}). Check backend logs or API URL.`);
+      } else {
+        setError('Unable to reach backend server. Backend may be waking up—please retry in 30s.');
+      }
     } finally {
       setSubmitting(false);
     }
